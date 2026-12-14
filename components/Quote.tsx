@@ -17,8 +17,12 @@ const Quote = () => {
     fetchQuote();
   }, []);
 
+  if (!quote) {
+    return null;
+  }
+
   return (
-    <main className="flex items-center justify-center">
+    <aside aria-label="Quote" className="flex items-center justify-center">
       <div className="w-full">
         <Card className="bg-gray-900 border border-gray-800">
           <CardBody className="flex items-center justify-center text-center">
@@ -26,7 +30,7 @@ const Quote = () => {
           </CardBody>
         </Card>
       </div>
-    </main>
+    </aside>
   );
 };
 

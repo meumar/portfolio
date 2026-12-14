@@ -7,9 +7,9 @@ import Projects from "./Projects";
 
 export default function SectionsTabs() {
   return (
-    <main className="flex w-full flex-col mt-5">
+    <div className="flex w-full flex-col mt-5">
       <Tabs
-        aria-label="Options"
+        aria-label="Experience and projects"
         className="self-center"
         classNames={{
           tabList:
@@ -36,6 +36,6 @@ export default function SectionsTabs() {
           </Card>
         </Tab>
       </Tabs>
-    </main>
+    </div>
   );
 }

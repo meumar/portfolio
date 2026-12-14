@@ -1,4 +1,5 @@
 "use client";
+
 import { Divider } from "@heroui/divider";
 
 import Header from "@/components/Header";
@@ -9,7 +10,7 @@ import Quote from "@/components/Quote";
 
 export default function Home() {
   return (
-    <section className="">
+    <section aria-label="Portfolio">
       <div className="mb-5">
         <Header />
       </div>

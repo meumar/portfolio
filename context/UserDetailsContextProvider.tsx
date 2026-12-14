@@ -1,27 +1,23 @@
 "use client";
-import React, { useEffect, useState } from "react";
+
+import type { Profile } from "@/config/profile";
+
+import React, { useState } from "react";
 
 import UserContext from "./UserDetailsContext";
 
+type UserContextProviderProps = {
+  children: React.ReactNode;
+  initialUser: Profile;
+};
 
-const UserContextProvider = ({ children }: any) => {
-    const [user, setUser] = useState({});
+const UserContextProvider = ({
+  children,
+  initialUser,
+}: UserContextProviderProps) => {
+  const [user] = useState<Profile>(initialUser);
 
-    const getUser = async () => {
-        const response = await fetch("/api/details");
-        const user = await response.json();
-        setUser(user);
-    }
-
-    useEffect(() => {
-        getUser();
-    }, [])
-
-    return (
-        <UserContext.Provider value={user}>
-            {children}
-        </UserContext.Provider>
-    )
+  return <UserContext.Provider value={user}>{children}</UserContext.Provider>;
 };
 
 export default UserContextProvider;

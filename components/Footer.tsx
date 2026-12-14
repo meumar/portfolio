@@ -40,10 +40,14 @@ const Footer = () => {
   };
 
   return (
-    <main className="flex items-center justify-center bg-gray-900 border border-gray-800">
+    <footer className="flex items-center justify-center bg-gray-900 border border-gray-800">
       <div className="w-full max-w-md p-5 text-center">
-        <h2 className="text-2xl text-white mb-4">Have any exciting ideas?</h2>
-        <h2 className="text-1xl text-white mb-4">{`let's build together`}</h2>
+        <h2 className="text-2xl text-white mb-4">
+          Have something interesting in mind?
+        </h2>
+        <p className="text-base text-white mb-4">
+          {"Let's build it together."}
+        </p>
         <div className="flex gap-5">
           <Input
             isClearable
@@ -68,7 +72,7 @@ const Footer = () => {
           </Button>
         </div>
       </div>
-    </main>
+    </footer>
   );
 };
 

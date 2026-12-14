@@ -1,4 +1,5 @@
 "use client";
+
 import { useContext } from "react";
 import { FaGithub } from "react-icons/fa";
 import { Divider } from "@heroui/divider";
@@ -9,17 +10,15 @@ import UserContext from "@/context/UserDetailsContext";
 import IconWrapper from "./icons/IconWrapper";
 
 const Projects = () => {
-  const user: any = useContext(UserContext);
-  const redirectToURL = (url: string) => {
-    window.open(url, "_blank");
-  };
+  const user = useContext(UserContext);
+  const projects = user.projects ?? [];
 
   return (
-    <main>
-      <div className="">
-        {user.projects.map((project: any, index: number) => (
-          <div
-            key={index}
+    <section aria-label="Projects">
+      <div>
+        {projects.map((project) => (
+          <article
+            key={project.name}
             className="mb-6 sm:mb-8 p-4 sm:p-6 bg-gray-900 border border-gray-800 rounded-lg shadow-sm hover:shadow-none transition-shadow shadow-slate-600 duration-100"
           >
             <h3 className="text-lg sm:text-xl font-semibold text-white">
@@ -30,29 +29,34 @@ const Projects = () => {
               <div className="mt-4 md:mt-0 flex flex-col justify-center flex-grow">
                 <div className="flex flex-wrap items-center mb-2 space-x-4">
                   {project.link && (
-                    <button
+                    <a
                       className="text-gray-300 hover:underline text-sm hover:text-blue-500"
-                      onClick={() => redirectToURL(project.link)}
+                      href={project.link}
+                      rel="noopener noreferrer"
+                      target="_blank"
                     >
-                      {project.link}
-                    </button>
+                      {project.link.replace(/^https?:\/\//, "")}
+                    </a>
                   )}
                   {project.git && (
-                    <button
+                    <a
+                      aria-label={`${project.name} on GitHub`}
                       className="text-gray-300 cursor-pointer flex items-center hover:scale-110 text-2xl hover:text-blue-500"
-                      onClick={() => redirectToURL(project.git)}
+                      href={project.git}
+                      rel="noopener noreferrer"
+                      target="_blank"
                     >
                       <IconWrapper icon={FaGithub} />
-                    </button>
+                    </a>
                   )}
                 </div>
-                <p className="text-whitemt-2 text-sm sm:text-base">
+                <p className="text-white mt-2 text-sm sm:text-base">
                   {project.description}
                 </p>
                 <div className="flex flex-wrap gap-2 mt-2">
-                  {project.technologies.map((tech: string, index: number) => (
+                  {project.technologies.map((tech) => (
                     <span
-                      key={index}
+                      key={tech}
                       className="px-2 py-1 text-xs sm:text-sm font-medium bg-blue-100 text-blue-800 rounded-full"
                     >
                       {tech}
@@ -64,7 +68,7 @@ const Projects = () => {
                 <div className="flex-shrink-0">
                   <Image
                     unoptimized
-                    alt="projectImage"
+                    alt={`${project.name} project screenshot`}
                     className="w-full md:w-64 h-auto rounded-lg shadow-md border-gray-800 border"
                     height={192}
                     src={project.image}
@@ -73,10 +77,10 @@ const Projects = () => {
                 </div>
               )}
             </div>
-          </div>
+          </article>
         ))}
       </div>
-    </main>
+    </section>
   );
 };
 

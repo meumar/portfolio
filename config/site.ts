@@ -1,24 +1,20 @@
+import { SITE_URL, profile } from "@/config/profile";
+
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
-  name: "Umar | Full Stack Developer",
-  description: "Umar's Portfolio",
+  name: "Umar Sheik | Software Engineer",
+  shortName: "Umar Sheik",
+  description:
+    "Umar Sheik (meumar) is a software engineer working with Rust, blockchain infrastructure, fuzzing, security tooling and developer automation.",
+  url: SITE_URL,
+  author: profile.name,
+  locale: "en_US",
+  ogImage: profile.image,
   navItems: [
     {
       label: "Home",
       href: "/",
-    },
-    {
-      label: "About",
-      href: "/about",
-    },
-    {
-      label: "Work",
-      href: "/work",
-    },
-    {
-      label: "Contact",
-      href: "/contact",
     },
   ],
   navMenuItems: [
@@ -26,28 +22,16 @@ export const siteConfig = {
       label: "Home",
       href: "/",
     },
-    {
-      label: "About",
-      href: "/about",
-    },
-    {
-      label: "Work",
-      href: "/work",
-    },
-    {
-      label: "Contact",
-      href: "/contact",
-    },
   ],
   links: {
-    github: "https://github.com/meumar",
-    twitter: "https://twitter.com/getnextui",
-    docs: "https://nextui.org",
-    linkedin: "https://www.linkedin.com/in/umar-sheik-2725b91b8",
-    sponsor: "https://patreon.com/jrgarciadev",
+    github: profile.links.github,
+    linkedin: profile.links.linkedin,
+    discord: profile.links.discord,
+    resume: profile.links.resume,
   },
 };
 
+/** Kept for any legacy imports; experience/projects live in config/profile.ts. */
 export const experienceData = [
   {
     year: "Nov 2020 - Jan 2021",
