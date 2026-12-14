@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
   },
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    google: "6nF0GIZZ6scOmQuMrG88ZU820660HMam674RXzC4opo",
   },
 };
 
